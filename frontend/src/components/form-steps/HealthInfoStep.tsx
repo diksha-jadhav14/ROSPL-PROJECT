@@ -20,19 +20,18 @@ export const HealthInfoStep: React.FC<HealthInfoStepProps> = ({
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    
-    if (!formData.bmi || formData.bmi < 10 || formData.bmi > 50) {
-      newErrors.bmi = 'Please enter a valid BMI between 10 and 50';
+    if (!formData.height || formData.height < 100 || formData.height > 250) {
+      newErrors.height = 'Please enter a valid height between 100 and 250 cm';
     }
-    
+    if (!formData.weight || formData.weight < 30 || formData.weight > 250) {
+      newErrors.weight = 'Please enter a valid weight between 30 and 250 kg';
+    }
     if (formData.children === undefined || formData.children < 0) {
       newErrors.children = 'Please enter a valid number of children';
     }
-    
     if (!formData.smoker) {
       newErrors.smoker = 'Please select smoking status';
     }
-    
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -59,21 +58,31 @@ export const HealthInfoStep: React.FC<HealthInfoStepProps> = ({
       
       <div className="grid md:grid-cols-2 gap-6">
         <FormField
-          label="BMI (Body Mass Index)"
-          error={errors.bmi}
+          label="Height (cm)"
+          error={errors.height}
           type="number"
-          id="bmi"
-          name="bmi"
-          value={formData.bmi || ''}
-          onChange={(e) => updateFormData({ bmi: Number(e.target.value) })}
-          min={10}
-          max={50}
-          step={0.1}
+          id="height"
+          name="height"
+          value={formData.height || ''}
+          onChange={(e) => updateFormData({ height: Number(e.target.value) })}
+          min={100}
+          max={250}
           required
-          placeholder="Enter your BMI"
-          helpText="BMI is calculated as weight(kg) / height²(m)"
+          placeholder="Enter your height in centimeters"
         />
-        
+        <FormField
+          label="Weight (kg)"
+          error={errors.weight}
+          type="number"
+          id="weight"
+          name="weight"
+          value={formData.weight || ''}
+          onChange={(e) => updateFormData({ weight: Number(e.target.value) })}
+          min={30}
+          max={250}
+          required
+          placeholder="Enter your weight in kilograms"
+        />
         <FormField
           label="Number of Children"
           error={errors.children}
@@ -87,7 +96,6 @@ export const HealthInfoStep: React.FC<HealthInfoStepProps> = ({
           required
           placeholder="Enter number of children"
         />
-        
         <FormField
           label="Smoking Status"
           error={errors.smoker}
@@ -100,7 +108,8 @@ export const HealthInfoStep: React.FC<HealthInfoStepProps> = ({
           options={[
             { value: '', label: 'Select status' },
             { value: 'yes', label: 'Smoker' },
-            { value: 'no', label: 'Non-smoker' }
+            { value: 'no', label: 'Non-smoker' },
+            { value: 'other', label: 'Other' }
           ]}
         />
       </div>

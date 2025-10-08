@@ -77,7 +77,8 @@ export const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({
           options={[
             { value: '', label: 'Select gender' },
             { value: 'male', label: 'Male' },
-            { value: 'female', label: 'Female' }
+            { value: 'female', label: 'Female' },
+            { value: 'other', label: 'Other' }
           ]}
         />
 
@@ -92,10 +93,9 @@ export const PersonalInfoStep: React.FC<PersonalInfoStepProps> = ({
           required
           options={[
             { value: '', label: 'Select region' },
-            { value: 'northeast', label: 'Northeast' },
-            { value: 'northwest', label: 'Northwest' },
-            { value: 'southeast', label: 'Southeast' },
-            { value: 'southwest', label: 'Southwest' }
+            { value: 'urban', label: 'Urban' },
+            { value: 'rural', label: 'Rural' },
+            { value: 'semi_urban', label: 'Semi Urban' }
           ]}
         />
         
