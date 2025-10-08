@@ -4,7 +4,8 @@ import { calculateInsurancePremium } from '../services/api';
 export interface FormData {
   age?: number;
   sex?: string;
-  bmi?: number;
+  height?: number;
+  weight?: number;
   children?: number;
   smoker?: string;
   region?: string;
@@ -31,10 +32,9 @@ export const useInsuranceForm = () => {
 
   const validateFormData = () => {
     const requiredFields = [
-      'age', 'sex', 'bmi', 'children', 
+      'age', 'sex', 'height', 'weight', 'children', 
       'smoker', 'region', 'income', 'policy_term'
     ];
-    
     for (const field of requiredFields) {
       if (formData[field as keyof FormData] === undefined) {
         throw new Error(`Missing required field: ${field}`);
